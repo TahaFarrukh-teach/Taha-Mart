@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TAHA POS Ultimate</title>
+<meta name="claude:search" content="A retail point of sale and shop management app in navy and orange. Sell products, track stock, purchases, returns, expenses, customers, staff and branches, and view sales and profit on a dashboard.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--card:#1F2329;--line:#30363f;--tx:#f3f5f7;--mu:#9aa3ad;--ac:#C8915B;--on:#160c04;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px Manrope,system-ui,sans-serif;display:flex;min-height:100vh}
+nav{width:200px;flex:none;border-right:1px solid var(--line);padding:14px 10px}
+h1{font-size:20px;margin:0 8px 16px}h1 b{color:var(--ac)}h2{margin:0 0 4px;font-size:24px}h3{margin:0 0 10px;font-size:15px}
+button,input,select{font:inherit;color:inherit;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 12px}
+button{cursor:pointer;font-weight:600}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.p{background:var(--ac);color:var(--on);border-color:var(--ac)}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;margin-bottom:2px}nav button.p{background:var(--ac)}
+main{flex:1;min-width:0;padding:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.row>.grow{flex:1;min-width:180px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}.two>*{min-width:0}
+.big{font-size:26px;font-weight:800}.mu{color:var(--mu)}.ac{color:var(--ac)}
+table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--mu);font-weight:600}
+.tile{text-align:center;padding:12px}.tile i{display:block;font-size:30px;font-style:normal}
+@media(max-width:760px){body{display:block}nav{width:auto;display:flex;overflow-x:auto;border:0;gap:4px}nav h1{display:none}nav button{width:auto;white-space:nowrap}}
+nav{width:220px}nav button{font-weight:600;padding:9px 12px}nav span{display:inline-block;width:26px}
+.top{border-bottom:1px solid var(--line);padding-bottom:12px}.who{display:flex;gap:8px;align-items:center}.av{width:38px;height:38px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;font-weight:800}
+.kpi{display:flex;gap:12px;align-items:center;margin:0}.ico{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--ac)}.kpi svg{display:block}
+.grid{margin-bottom:14px}.quick{border:2px solid var(--ac)}.banner{background:var(--ac);color:var(--on);border-radius:14px;padding:22px;margin-bottom:14px}.banner h3{font-size:24px}.banner button{background:var(--bg);color:var(--tx)}
+.rc{max-width:320px;background:#fff;color:#050505;border-radius:8px;padding:16px;margin-bottom:14px}.rc td{border-color:#ccd}
+nav{background:#0d0f12}nav button{color:#c5ccd4}nav button.p{color:#160c04}svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-4px}
+.ico{background:#5C3A21;color:#F3D9B8;border-radius:12px}.ico svg.i{width:24px;height:24px}.card{border-radius:12px}.banner{background:#5C3A21;color:#fff}.banner button{background:#F3D9B8;color:#160c04}.av{background:#5C3A21;color:#F3D9B8}
+.tile{background:#14171b}.tile:hover{border-color:var(--ac)}
+.auth{margin:auto;width:min(360px,92vw)}.auth input,.auth button{width:100%;margin-top:10px}
+.rc{font:12px/1.5 ui-monospace,monospace;color:#000;width:80mm;max-width:100%}.rc th,.rc td{color:#000;padding:3px;white-space:normal}
+@media print{@page{margin:0}nav,main>:not(.bill){display:none!important}body{background:#fff;display:block;min-height:0}main{padding:0}.rc{margin:0;width:76mm;padding:4mm}.noprint{display:none}}
+.sumbox{background:#0d0f12;border-radius:10px;padding:12px;margin:12px 0}.sumbox div{display:flex;justify-content:space-between;padding:3px 0}.sumbox .grand{font-size:30px;font-weight:800;color:var(--ac);border-block:1px solid var(--line);margin:6px 0}button:disabled{opacity:.4}
+.auth{display:grid;grid-template-columns:1fr 1fr;width:min(820px,94vw);margin:6vh auto;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.side{background:linear-gradient(160deg,#5C3A21,#1c120a);padding:40px 32px;display:flex;flex-direction:column;justify-content:center;color:#F3D9B8}.side h1{margin:0 0 40px}.side h2{font-size:30px;color:#fff}
+#login{padding:36px 32px}#login label{display:block;font-weight:600;margin-top:14px}#login input{margin-top:6px;padding:12px}#login [data-eye]{background:none;border:0;width:auto;padding:4px 0;color:var(--ac)}#login .p{padding:13px;margin-top:14px}
+@media(max-width:700px){.auth{grid-template-columns:1fr}.side{padding:24px}}
+</style></head><body>
+<nav id="nav"></nav><main id="main"></main>
+<script>
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rs=n=>'Rs. '+Math.round(n).toLocaleString('en-PK'),day=(d=0)=>{const x=new Date(Date.now()-d*864e5);return new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const KEY='tahapos1';
+function blank(){return{store:'Taha Mart',city:'Lahore, Pakistan',owner:'Muhammad Taha',opening:0,n:10000,products:[],sales:[],purchases:[],suppliers:[],customers:[],returns:[],expenses:[],employees:[],branches:[]}}
+function demo(){const d=blank();d.opening=5000;
+d.products=[['🥤','Coca Cola 500ml',250,190,40],['🍟',"Lay's Chips",180,130,35],['💧','Water Bottle',120,80,8],['🍫','KitKat',200,150,30],['🍞','Bread Loaf',150,110,5],['🥛','Milk 1L',220,180,3]].map(a=>({icon:a[0],name:a[1],price:a[2],cost:a[3],stock:a[4]}));
+const who=['Ahmed Khan','Fatima Ali','Usman Tariq','Ayesha Malik','Ali Raza'];
+for(let i=29;i>=0;i--)for(let j=0;j<3;j++){const p=d.products[(i+j*2)%6],q=2+(i*7+j)%9;d.sales.push({id:'INV-'+(++d.n),date:day(i),time:(11+j*4)+':15',customer:who[(i+j)%5],pay:['Cash','Card','JazzCash'][(i+j)%3],items:[{name:p.name,q,price:p.price,cost:p.cost}]})}
+d.customers=who.map(name=>({name,phone:''}));return d}
+let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}D=D||demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+let page='Dashboard',range=1,cart=[],q='',msg='',armed='',edit='',last=null,disc='',paid='',cust='Walk-in',pay='Cash',held=[];
+const sums=()=>{if(!$('#st'))return;const sub=sum(cart,c=>c.q*c.price),d=Math.min(Math.max(0,+disc||0),sub),t=sub-d,c=(+paid||0)-t;$('#sd').textContent=rs(d);$('#st').textContent=rs(t);$('#cl').textContent=paid&&c<0?'Still to pay':'Change';$('#sc').textContent=rs(paid?Math.abs(c):0)};
+document.addEventListener('input',e=>{if(e.target.id==='disc')disc=e.target.value;if(e.target.id==='paid')paid=e.target.value;if(e.target.id==='cust')cust=e.target.value;sums()});
+document.addEventListener('keydown',e=>{if(e.key==='F9'){e.preventDefault();const b=$('[data-p]');if(b)b.click()}});
+const ic=d=>`<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+const ICONS=[ic('M3 11l9-8 9 8M5 10v10h14V10'),ic('M3 4h2l2 12h11l2-8H6M9 20h.1M17 20h.1'),ic('M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10'),ic('M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1'),ic('M2 6h12v11H2zM14 10h4l3 3v4h-7M6 19h.1M17 19h.1'),ic('M2 6h12v11H2zM14 10h4l3 3v4h-7M6 19h.1M17 19h.1'),ic('M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-8 14-8 14 0M17 4a4 4 0 010 7M18 15c3 1 4 3 4 6'),ic('M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3'),ic('M2 6h20v12H2zM12 15a3 3 0 100-6 3 3 0 000 6z'),ic('M5 4h14v17H5zM9 8h6M9 12h6'),ic('M2 6h20v12H2zM12 15a3 3 0 100-6 3 3 0 000 6z'),ic('M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-8 14-8 14 0M17 4a4 4 0 010 7M18 15c3 1 4 3 4 6'),ic('M4 20V10M10 20V4M16 20v-7M2 20h20'),ic('M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12zM12 9h.1'),ic('M6 9a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4'),ic('M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M7 16v4')];
+const spark=v=>{const m=Math.max(1,...v);return`<svg width="90" height="26" aria-hidden="true"><polyline fill="none" stroke="#C8915B" stroke-width="2" points="${v.map((x,i)=>i*15+','+(24-Math.max(0,x)/m*22)).join(' ')}"/></svg>`};
+const kpi=(ic,t,v,f)=>`<div class="card kpi"><div class="ico">${ic}</div><div><span class="mu">${t}</span><div class="big">${v}</div>${spark([6,5,4,3,2,1,0].map(i=>f(D.sales.filter(s=>s.date===day(i)))))}</div></div>`;
+const receipt=s=>s?`<div class="bill"><div class="rc"><center><b style="font-size:16px">${esc(D.store)}</b><br>${esc(D.address||D.city)}<br>${esc(D.phone||'')}</center><hr>Bill: ${s.id}<br>Date: ${s.date} ${s.time}<br>Customer: ${esc(s.customer)}<br>Payment: ${s.pay}${s.by?'<br>Served by: '+esc(s.by):''}${table(['Item','Qty','Price','Amount'],s.items.map(i=>[esc(i.name),i.q,i.price,i.q*i.price]))}<p>Subtotal: ${rs(total(s)+(s.disc||0))}<br>Discount: ${rs(s.disc||0)}<br><b style="font-size:15px">Total: ${rs(total(s))}</b>${s.paid?`<br>Received: ${rs(s.paid)}<br>Change: ${rs(s.paid-total(s))}`:''}</p><center>Thank you for shopping</center></div><div class="row noprint"><button class="p" data-print="1">Print bill</button><button data-save="1">Download bill</button><button data-close="1">Close</button></div></div>`:'';
+const PAGES=['Dashboard','POS','Products','Inventory','Purchases','Suppliers','Customers','Returns','Expenses','Accounting','Cash Register','Employees','Reports','Branches','Notifications','Settings'];
+const total=s=>s.items.reduce((a,i)=>a+i.q*i.price,0)-(s.disc||0),gp=s=>s.items.reduce((a,i)=>a+i.q*(i.price-i.cost),0)-(s.disc||0),sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+const inR=x=>x.date>=(range==='m'?day().slice(0,8)+'01':day(range-1));
+const low=()=>D.products.filter(p=>p.stock<=8);
+const table=(h,r)=>r.length?`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`:'<p class="mu">Nothing here yet. Add your first record above.</p>';
+const card=(t,b)=>`<div class="card"><h3>${t}</h3>${b}</div>`,stat=(t,v)=>`<div class="card"><span class="mu">${t}</span><div class="big">${v}</div></div>`;
+const ranges=()=>`<div class="row">${[[1,'Today'],[7,'7 days'],[30,'30 days'],['m','This month']].map(r=>`<button class="${range===r[0]?'p':''}" data-range="${r[0]}">${r[1]}</button>`).join('')}</div>`;
+const topList=s=>{const m={};s.forEach(x=>x.items.forEach(i=>{m[i.name]=m[i.name]||[0,0];m[i.name][0]+=i.q;m[i.name][1]+=i.q*i.price}));return table(['#','Product','Sold','Revenue'],Object.entries(m).sort((a,b)=>b[1][1]-a[1][1]).slice(0,5).map(([n,v],k)=>[k+1,esc((D.products.find(p=>p.name===n)||{}).icon||'📦')+' '+esc(n),v[0],`<b class="ac">${rs(v[1])}</b>`]))};
+const saleRows=s=>table(['Invoice','Customer','Amount','Payment','Date','Bill'],s.slice().reverse().map(x=>[x.id,esc(x.customer),rs(total(x)),x.pay,x.date+' '+x.time,`<button data-bill="${x.id}">View</button>`]));
+function chart(){const ds=[6,5,4,3,2,1,0].map(i=>day(i)),a=ds.map(d=>sum(D.sales.filter(s=>s.date===d),total)),b=ds.map(d=>sum(D.sales.filter(s=>s.date===d),gp)),m=Math.max(1,...a);
+const pt=(v,i)=>[30+i*90,170-v/m*150],line=(v,c)=>`<polyline fill="none" stroke="${c}" stroke-width="3" points="${v.map(pt).join(' ')}"/>`+v.map((x,i)=>`<circle cx="${pt(x,i)[0]}" cy="${pt(x,i)[1]}" r="4" fill="${c}"><title>${rs(x)}</title></circle>`).join('');
+return`<svg viewBox="0 0 600 200" width="100%" role="img" aria-label="Sales and profit, last 7 days">${[0,.5,1].map(g=>`<line x1="30" x2="570" y1="${170-g*150}" y2="${170-g*150}" stroke="#30363f"/><text x="30" y="${165-g*150}" fill="#9aa3ad" font-size="11">${rs(m*g)}</text>`).join('')}<polygon fill="#C8915B" opacity=".15" points="30,170 ${a.map(pt).join(' ')} 570,170"/>${line(a,'#C8915B')}${line(b,'#F3D9B8')}${ds.map((d,i)=>`<text x="${30+i*90}" y="194" fill="#9aa3ad" font-size="12" text-anchor="middle">${d.slice(5)}</text>`).join('')}</svg><span class="ac">● Sales</span> &nbsp; <span style="color:#F3D9B8">● Profit</span>`}
+const tiles=()=>`<input id="find" placeholder="Search products" value="${esc(q)}" style="width:100%;margin-bottom:10px"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px">${D.products.map((p,i)=>p.name.toLowerCase().includes(q.toLowerCase())?`<button class="tile" data-add="${i}" ${p.stock<1?'disabled':''}><i>${esc(p.icon||'📦')}</i>${esc(p.name)}<div class="ac">${rs(p.price)}</div></button>`:'').join('')}</div>`;
+const prodOpts=()=>D.products.map(p=>p.name);
+const F={Products:['products',[['name','Name'],['icon','Emoji'],['price','Sale price','number'],['cost','Cost','number'],['stock','Stock','number'],['code','Barcode']]],
+Suppliers:['suppliers',[['name','Name'],['phone','Phone']]],Customers:['customers',[['name','Name'],['phone','Phone']]],
+Employees:['employees',[['name','Name'],['role','Role'],['salary','Salary','number']]],Branches:['branches',[['name','Branch'],['city','City']]],
+Expenses:['expenses',[['name','What for'],['amount','Amount','number'],['date','Date','date']]],
+Purchases:['purchases',[['name','Product','prod'],['supplier','Supplier'],['q','Quantity','number'],['cost','Unit cost','number']]],
+Returns:['returns',[['inv','Invoice number'],['name','Product','prod'],['q','Quantity','number']]]};
+function crud(name){const[k,f]=F[name],[ek,ei]=edit.split(':'),old=ek===k?D[k][ei]:null;return`<form class="card row" id="add">${f.map(([n,l,t])=>t==='prod'?`<select name="${n}" class="grow" aria-label="${l}">${prodOpts().map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input class="grow" name="${n}" type="${t||'text'}" min="0" aria-label="${l}" placeholder="${l}" value="${esc(old?old[n]:t==='date'?day():'')}" ${['icon','phone','supplier','code'].includes(n)?'':'required'}>`).join('')}<button class="p">${old?'Save changes':'Add'}</button></form>`+card(name,table([...f.map(x=>x[1]),''],D[k].map((r,i)=>[...f.map(([n])=>esc(r[n])),name==='Purchases'||name==='Returns'?esc(r.date):`<button data-edit="${k}:${i}">Edit</button> <button data-del="${k}:${i}">${armed===k+':'+i?'Confirm delete':'Delete'}</button>`])))}
+function view(){const s=D.sales.filter(inR),ret=D.returns.filter(inR),ex=D.expenses.filter(inR);
+const rev=sum(s,total)-sum(ret,r=>r.value),profit=sum(s,gp)-sum(ret,r=>r.margin),exp=sum(ex,e=>+e.amount);
+if(page==='Dashboard')return`<p class="mu">${esc(D.store)}, ${esc(D.city)}</p><h2>Welcome back, ${esc(D.owner.split(' ').pop())}</h2><p class="mu">Here is how your shop is doing.</p>${ranges()}<div class="grid">${kpi(ic('M3 4h2l2 12h11l2-8H6M9 20h.1M17 20h.1'),'Sales',rs(sum(s,total)),x=>sum(x,total))}${kpi(ic('M5 4h14v17H5zM9 8h6M9 12h6'),'Transactions',s.length,x=>x.length)}${kpi(ic('M2 6h20v12H2zM12 15a3 3 0 100-6 3 3 0 000 6z'),'Net revenue',rs(rev),x=>sum(x,total))}${kpi(ic('M4 20V10M10 20V4M16 20v-7M2 20h20'),'Gross profit',rs(profit),x=>sum(x,gp))}</div><div class="two">${card('Sales overview',chart())}${card('Top selling products',topList(s))}</div><div class="two">${card('Recent transactions',saleRows(D.sales.slice(-5)))}${card('Low stock',table(['Product','Stock'],low().map(p=>[esc(p.name),`<b class="ac">${p.stock}</b>`])))}${card('Quick POS',tiles()+`<button class="p" data-go="POS" style="width:100%;margin-top:10px">Open POS (${sum(cart,c=>c.q)} items)</button>`)}</div><div class="banner"><h3>TAHA POS Ultimate</h3><p>Smarter business, greater growth.</p><button data-go="Reports">See your reports</button></div>`;
+let h=`<h2>${page}</h2><p class="ac" role="status">${esc(msg)}</p>`;
+if(page==='POS')return h+`<div class="two">${card('Products',tiles())}${card('Current bill',table(['Item','Price','Quantity','Total',''],cart.map((c,i)=>[esc(c.name),c.price,`<button data-less="${i}" aria-label="Less">−</button> <b>${c.q}</b> <button data-pos="more:${i}" aria-label="More">+</button>`,rs(c.q*c.price),`<button data-pos="del:${i}">Remove</button>`]))+`
+<div class="sumbox"><div><span>Items</span><b>${sum(cart,c=>c.q)}</b></div><div><span>Subtotal</span><b>${rs(sum(cart,c=>c.q*c.price))}</b></div><div><span>Discount</span><b id="sd"></b></div><div class="grand"><span>Total</span><b id="st"></b></div><div><span id="cl">Change</span><b id="sc"></b></div></div>
+<div class="row"><input id="disc" class="grow" type="number" min="0" placeholder="Discount (Rs)" value="${disc}"><input id="paid" class="grow" type="number" min="0" placeholder="Cash received" value="${paid}"></div>
+<div class="row">${['exact',500,1000,5000].map(v=>`<button data-pos="cash:${v}">${v==='exact'?'Exact cash':'Rs. '+v}</button>`).join('')}${[5,10].map(v=>`<button data-pos="pct:${v}">${v}% off</button>`).join('')}</div>
+<div class="row">${['Cash','Card','JazzCash','Easypaisa'].map(v=>`<button class="${pay===v?'p':''}" data-pos="pay:${v}">${v}</button>`).join('')}<select id="cust" aria-label="Customer">${['Walk-in',...D.customers.map(c=>c.name)].map(c=>`<option ${c===cust?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+<div class="row"><button data-pos="hold" ${cart.length?'':'disabled'}>Hold bill</button><button data-pos="resume" ${held.length?'':'disabled'}>Resume held (${held.length})</button><button data-pos="clear">Clear</button><button data-pos="reprint" ${D.sales.length?'':'disabled'}>Last bill</button></div>
+<div class="row"><button data-act="checkout" ${cart.length?'':'disabled'}>Save sale</button><button class="p grow" data-act="checkout" data-p="1" ${cart.length?'':'disabled'}>Save and print (F9)</button></div>`)}</div>`;
+if(F[page])return h+crud(page);
+if(page==='Inventory')return h+card('Stock on hand',table(['Product','Stock','Value at cost','Status'],D.products.map(p=>[esc(p.name),p.stock,rs(p.stock*p.cost),p.stock<=8?'<b class="ac">Low</b>':'OK'])));
+if(page==='Accounting')return h+ranges()+card('Profit and loss',table(['Line','Amount'],[['Sales',rs(sum(s,total))],['Returns',rs(sum(ret,r=>r.value))],['Cost of goods',rs(rev-profit)],['Gross profit',rs(profit)],['Expenses',rs(exp)],['<b>Net profit</b>',`<b>${rs(profit-exp)}</b>`]]));
+if(page==='Cash Register'){const t=day(),cs=sum(D.sales.filter(x=>x.date===t&&x.pay==='Cash'),total),ce=sum(D.expenses.filter(x=>x.date===t),e=>+e.amount),cr=sum(D.returns.filter(x=>x.date===t&&x.cash),r=>r.value);return h+`<div class="grid">${stat('Opening cash',rs(D.opening))}${stat('Cash sales today',rs(cs))}${stat('Cash refunds and expenses',rs(ce+cr))}${stat('Expected in drawer',rs(D.opening+cs-ce-cr))}</div><form class="row" id="open"><input name="v" type="number" min="0" required placeholder="Opening cash"><button class="p">Set opening cash</button></form>`}
+if(page==='Reports')return h+ranges()+card('Best sellers',topList(s))+card('All sales',saleRows(s))+'<button class="p" data-act2="csv">Copy sales as CSV</button>';
+if(page==='Notifications')return h+card('Alerts',low().map(p=>`<p><b class="ac">${esc(p.name)}</b> has ${p.stock} left. Time to restock.</p>`).join('')||'<p class="mu">All stock levels are fine.</p>');
+return h+`<form class="card row" id="set">${[['store','Shop name'],['city','City'],['owner','Owner'],['phone','Phone'],['address','Address']].map(([n,l])=>`<label>${l}<br><input name="${n}" value="${esc(D[n]||'')}" ${n==='phone'||n==='address'?'':'required'}></label>`).join('')}<button class="p">Save settings</button></form>`+card('Data',`<p class="mu">Data stays in this browser. Starting empty removes the sample records.</p><div class="row"><button data-act="empty">${armed==='empty'?'Confirm: erase everything':'Start with an empty shop'}</button><button data-act="demo">${armed==='demo'?'Confirm: replace my data':'Load sample data'}</button></div><div class="row"><button class="p" data-backup="1">Download backup</button><label>Restore a backup: <input type="file" id="restore" accept=".json"></label></div>`)+card('Transfer ownership',`<p class="mu">The new owner replaces you, and your login stops working. Download a backup first.</p><form class="row" id="transfer"><input name="name" placeholder="New owner name" required><input name="user" placeholder="New username" required><input name="pw" type="password" placeholder="New password" minlength="4" required><input name="store" placeholder="New shop name" required><select name="keep" aria-label="What to hand over"><option value="all">Keep all records and cashiers</option><option value="products">Keep products only</option><option value="none">Start empty</option></select><input name="old" type="password" placeholder="Your current password" required><label><input type="checkbox" required> I understand this cannot be undone</label><button class="p">Transfer ownership</button></form>`)+card('Change name, username or password',`<form class="row" id="account"><select name="who" aria-label="Login to change">${D.users.map(u=>`<option value="${esc(u.user)}">${esc(u.name)} (${u.role})</option>`).join('')}</select><input name="name" placeholder="New name"><input name="user" placeholder="New username"><input name="pw" type="password" placeholder="New password" minlength="4"><button class="p">Save changes</button></form><p class="mu">Leave a box empty to keep it as it is.</p><div class="row">${D.users.filter(u=>u.role!=='Owner').map(u=>`<button data-deluser="${esc(u.user)}">${armed==='u:'+u.user?'Confirm: delete ':'Delete '}${esc(u.name)}</button>`).join('')}<button data-deluser="*">${armed==='u:*'?'Confirm: delete ALL logins':'Delete all logins'}</button></div>`)+card('Cashier logins',`<form class="row" id="staff"><input name="name" placeholder="Name" required><input name="user" placeholder="Username" required><input name="pw" type="password" placeholder="Password" minlength="4" required><button class="p">Add cashier</button></form>`+table(['Name','Username','Role'],D.users.map(u=>[esc(u.name),esc(u.user),u.role])))}
+let me=null;const can=p=>me.role==='Owner'||p==='POS';
+const hash=t=>{let x=5381;for(const c of t)x=x*33+c.charCodeAt(0)>>>0;return x};
+function render(){setTimeout(sums);if(!me){const first=!(D.users||[]).length;$('#nav').hidden=true;$('#nav').style.display='none';$('#main').innerHTML=`<div class="auth"><div class="side"><h1>TAHA POS</h1><h2>Run your shop from one screen</h2><p>Sales, stock, bills and reports.</p></div><form id="login"><h2>${first?'Create owner account':'Welcome back'}</h2><p class="mu">${first?'Set this up once for your shop.':'Log in to start selling.'}</p><p class="ac" role="alert">${esc(msg)}</p><label>Name<input name="name" placeholder="Your full name" autocomplete="name" required></label><label>Username<input name="user" placeholder="Your username" autocomplete="username" required></label><label>Password<input id="pw" name="pw" type="password" placeholder="At least 4 characters" minlength="4" required></label><button type="button" data-eye="1">Show password</button><button class="p">${first?'Create account':'Log in'}</button></form></div>`;return}
+$('#nav').hidden=false;$('#nav').style.display='';if(!can(page))page='POS';$('#nav').innerHTML='<h1>TAHA <b>POS</b></h1>'+PAGES.map((p,i)=>!can(p)?'':`<button data-go="${p}" class="${p===page?'p':''}"><span>${ICONS[i]}</span>${p}${p==='Notifications'&&low().length?` (${low().length})`:''}</button>`).join('');$('#main').innerHTML=`<div class="row top"><input id="gs" class="grow" placeholder="Search products, then press Enter (Ctrl+K)" aria-label="Search products">${me.role==='Owner'?`<button data-go="Notifications" aria-label="Notifications">${ICONS[14]} ${low().length}</button>`:''}<div class="who"><div class="av">${esc(me.name[0])}</div><div><b>${esc(me.name)}</b><br><span class="mu">${me.role}</span></div></div><button data-out="1">Log out</button></div>`+receipt(last)+view()}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#gs').focus()}if(e.key!=='Enter')return;const v=e.target.value;if(e.target.id==='gs'){page='POS';q=v;render()}else if(e.target.id==='find'){const i=D.products.findIndex(p=>p.code&&p.code===v.trim());if(i<0)return;q='';render();$(`[data-add="${i}"]`).click();$('#find').focus()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(!Object.keys(d).length)return;msg='';
+if(d.pos){const[a,v]=d.pos.split(':'),c=cart[v],sub=sum(cart,c=>c.q*c.price);
+if(a==='more'){const p=D.products.find(p=>p.name===c.name);if(p&&c.q<p.stock)c.q++;else msg='No more stock of '+c.name}
+if(a==='del')cart.splice(v,1);
+if(a==='cash')paid=String(v==='exact'?sub-(+disc||0):v);
+if(a==='pct')disc=String(Math.round(sub*v/100));
+if(a==='pay')pay=v;
+if(a==='hold'){held.push(cart);cart=[];disc=paid=''}
+if(a==='resume'){const x=held.pop();if(cart.length)held.unshift(cart);cart=x}
+if(a==='clear'){cart=[];disc=paid=''}
+if(a==='reprint')last=D.sales[D.sales.length-1];
+render();return}
+if(d.save){const u=URL.createObjectURL(new Blob(['<meta charset="utf-8"><style>body{font:12px monospace;width:76mm;margin:0;padding:4mm}table{width:100%}td,th{text-align:left}</style>'+$('.rc').innerHTML+'<script>onload=()=>print()<\/script>'],{type:'text/html'})),l=document.createElement('a');l.href=u;l.download=last.id+'.html';l.click();return}
+if(d.deluser){const k='u:'+d.deluser;if(armed!==k){armed=k;render();return}armed='';
+if(d.deluser==='*'){D.users=[];me=null;cart=[];last=null;page='Dashboard';msg='Logins deleted. Create a new owner account. Shop records are kept.'}else{D.users=D.users.filter(u=>u.user!==d.deluser);msg='Login deleted'}
+save();render();return}
+if(d.backup){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));l.download='taha-backup-'+day()+'.json';l.click();return}
+if(d.eye){const i=$('#pw'),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide password':'Show password';return}
+if(d.print){window.print();return}
+if(d.close){last=null;render();return}
+if(d.bill){last=D.sales.find(s=>s.id===d.bill);render();scrollTo(0,0);return}
+if(d.out){me=null;last=null;cart=[];page='Dashboard';render();return}
+if(d.go){page=d.go;q='';edit='';last=null}
+if(d.edit)edit=d.edit;
+if(d.del)edit='';
+if(d.act2){const t='Invoice,Date,Customer,Payment,Amount\n'+D.sales.filter(inR).map(s=>[s.id,s.date,'"'+s.customer.replace(/"/g,'""')+'"',s.pay,total(s)].join()).join('\n');const done=m=>{msg=m;render()};try{navigator.clipboard.writeText(t).then(()=>done('Copied. Paste it into Excel or Google Sheets.'),()=>done('Your browser blocked copying.'))}catch(x){done('Your browser blocked copying.')}return}
+if(d.range)range=d.range==='m'?'m':+d.range;
+if(d.add){const p=D.products[d.add],c=cart.find(x=>x.name===p.name);if(!c)cart.push({name:p.name,q:1,price:+p.price,cost:+p.cost});else if(c.q<p.stock)c.q++;else msg='No more stock of '+p.name}
+if(d.less&&--cart[d.less].q<1)cart.splice(d.less,1);
+const key=d.del||d.act;
+if(d.act==='checkout'){const s={id:'INV-'+(++D.n),date:day(),time:new Date().toTimeString().slice(0,5),customer:cust,pay:pay,items:cart,disc:Math.min(Math.max(0,+disc||0),sum(cart,c=>c.q*c.price)),paid:+paid||0,by:me.name};if(s.paid&&s.paid<total(s)){D.n--;msg='Cash received is less than the bill';render();return}cart.forEach(c=>{const p=D.products.find(p=>p.name===c.name);if(p)p.stock-=c.q});D.sales.push(s);last=s;cart=[];disc=paid='';cust='Walk-in';msg=`Sale ${s.id} saved: ${rs(total(s))}`}
+else if(key){if(armed!==key){armed=key;render();return}if(d.del){const[k,i]=d.del.split(':');D[k].splice(i,1)}else{const u=D.users;D=d.act==='demo'?demo():blank();D.users=u;cart=[]}}
+armed='';save();render();if(d.p&&msg.startsWith('Sale'))window.print()});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));msg='';
+if(f.id==='account'){const u=D.users.find(u=>u.user===v.who),id=v.user.trim().toLowerCase();
+if(me.role!=='Owner'||!u)msg='Not allowed';else if(id&&D.users.some(x=>x!==u&&x.user===id))msg='That username is taken';
+else{if(v.name.trim()){u.name=v.name.trim();if(u.role==='Owner')D.owner=u.name}if(id)u.user=id;if(v.pw)u.pw=hash(v.pw);msg='Login updated';save()}
+return render()}
+if(f.id==='transfer'){const id=v.user.trim().toLowerCase();
+if(me.role!=='Owner'||hash(v.old)!==me.pw)msg='Your current password is wrong';
+else if(D.users.some(u=>u.user===id&&u.user!==me.user))msg='That username is taken';
+else{const boss={name:v.name.trim(),user:id,pw:hash(v.pw),role:'Owner'};
+if(v.keep==='all')D.users=[boss,...D.users.filter(u=>u.role!=='Owner')];
+else{const goods=D.products;D=blank();if(v.keep==='products')D.products=goods;D.users=[boss]}
+D.owner=boss.name;D.store=v.store.trim();if(v.keep!=='all')D.phone=D.address='';
+me=null;cart=[];held=[];last=null;page='Dashboard';msg='Ownership transferred. The new owner can log in now.';save()}
+return render()}
+if(f.id==='login'||f.id==='staff'){D.users=D.users||[];const id=v.user.trim().toLowerCase(),found=D.users.find(u=>u.user===id);
+if(f.id==='staff'){if(found)msg='That username is taken';else{D.users.push({name:v.name,user:id,pw:hash(v.pw),role:'Cashier'});msg='Cashier added'}}
+else if(!D.users.length){me={name:v.name,user:id,pw:hash(v.pw),role:'Owner'};D.users.push(me);D.owner=v.name}
+else if(found&&found.pw===hash(v.pw)){me=found;me.name=v.name.trim()||me.name;page=me.role==='Owner'?'Dashboard':'POS'}
+else msg='Wrong username or password';
+save();return render()}
+if(f.id==='set'){Object.assign(D,v);msg='Settings saved'}
+else if(f.id==='open')D.opening=+v.v;
+else{const k=F[page][0],p=D.products.find(p=>p.name===v.name);['price','cost','stock','q','salary','amount'].forEach(n=>{if(n in v)v[n]=+v[n]});
+const[ek,ei]=edit.split(':'),old=ek===k?D[k][ei]:null;
+if(k==='products'&&p&&p!==old){msg='A product with that name already exists';return render()}
+if(k==='purchases'){if(!p||v.q<1){msg='Pick a product and a quantity';return render()}p.stock+=v.q;p.cost=v.cost;v.date=day()}
+if(k==='returns'){const s=D.sales.find(s=>s.id.toLowerCase()===v.inv.trim().toLowerCase()),it=s&&s.items.find(i=>i.name===v.name),done=sum(D.returns.filter(r=>s&&r.inv===s.id&&r.name===v.name),r=>r.q);
+if(!it||v.q<1||v.q+done>it.q){msg='That invoice does not have this many of that product';return render()}Object.assign(v,{inv:s.id,date:day(),value:Math.round(v.q*it.price*total(s)/(total(s)+(s.disc||0)||1)),margin:Math.round(v.q*it.price*total(s)/(total(s)+(s.disc||0)||1))-v.q*it.cost,cash:s.pay==='Cash'});if(p)p.stock+=v.q}
+if(old)Object.assign(old,v);else D[k].push(v);edit='';msg='Saved'}
+save();render()});
+document.addEventListener('input',e=>{if(e.target.id!=='find')return;q=e.target.value;const at=e.target.selectionStart;render();const i=$('#find');i.focus();i.setSelectionRange(at,at)});
+document.addEventListener('change',async e=>{if(e.target.id!=='restore')return;try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.products)||!Array.isArray(x.sales)||!Array.isArray(x.users))throw 0;if(!confirm('Replace all current data with this backup?'))return;D=x;save();me=null;cart=[];last=null;msg='Backup restored. Log in again.'}catch(err){msg='That is not a TAHA POS backup file'}render()});
+try{localStorage.setItem('t','1');localStorage.removeItem('t')}catch(x){document.body.insertAdjacentHTML('beforeend','<div role="alert" style="position:fixed;left:0;right:0;bottom:0;background:#a12020;color:#fff;padding:14px;text-align:center">Data is NOT being saved here. Download this file and open it in Google Chrome.</div>')}
+render();
+</script></body></html>
